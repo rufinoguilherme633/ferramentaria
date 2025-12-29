@@ -1,0 +1,87 @@
+create database ferramentaria;
+use ferramentaria;
+create table tipo_usuario(
+	id int primary key auto_increment,
+    nome varchar(100),
+    descricao varchar(100)
+);
+INSERT INTO tipo_usuario (nome, descricao) VALUES
+('Solicitante', 'Usuário que solicita o empréstimo de ferramentas'),
+('Aprovador', 'Usuário responsável por aprovar e entregar ferramentas'),
+('Administrador', 'Usuário com acesso total ao sistema e gestão de usuários');
+
+create table usuarios(
+	id int primary key auto_increment,
+    nome varchar(100),
+    email varchar(255),
+    senha varchar(255),
+    telefone varchar(255),
+    tipo_usuario int,
+    foreign key(tipo_usuario) references tipo_usuario(id)
+);
+
+
+INSERT INTO usuarios (nome, email, senha, telefone, tipo_usuario) VALUES
+('Guilherme Rufino', 'guilherme@example.com', 'senha123', '11999999999', 3),
+('Maria Silva', 'maria@example.com', 'senha456', '11988888888', 1),
+('João Pereira', 'joao@example.com', 'senha789', '11977777777', 2);
+
+
+select * from usuarios;
+
+create table status_ferramenta(
+	id int primary key auto_increment,
+    nome varchar(100),
+    descricao varchar(100)
+);
+
+INSERT INTO status_ferramenta (nome, descricao) VALUES
+('Pendente', 'Aguardando aprovação'),
+('Aprovado', 'Solicitação foi aprovada'),
+('Negado', 'Solicitação foi negada'),
+('Entregue', 'Ferramenta já foi entregue ao solicitante'),
+('Devolvido', 'Ferramenta devolvida ao responsável');
+
+
+CREATE TABLE ferramentas (
+    id INT PRIMARY KEY auto_increment,
+    nome VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    foto VARCHAR(255),
+    qrcode VARCHAR(255),
+    quantidade INT
+);
+select * from ferramentas;
+INSERT INTO ferramentas (nome, descricao, foto, qrcode, quantidade) VALUES
+('Martelo', 'Martelo de aço para pregos e pequenos ajustes.', 'assets/ferramentas/martelo.jpg', 'assets/qrcode/qrcode.jpg', 10),
+('Chave de Fenda', 'Chave de fenda comum, usada para parafusos.', 'assets/ferramentas/chave_fenda.webp', 'assets/qrcode/qrcode.jpg', 15),
+('Chave Phillips', 'Chave Phillips para parafusos cruzados.', 'assets/ferramentas/chave_phillips.png', 'assets/qrcode/qrcode.jpg', 15),
+('Alicate', 'Alicate de corte e aperto, tamanho médio.', 'assets/ferramentas/alicate.webp', 'assets/qrcode/qrcode.jpg', 8),
+('Serra Manual', 'Serra para madeira ou plástico.', 'assets/ferramentas/serra_manual.jpg', 'assets/qrcode/qrcode.jpg', 5),
+('Trena', 'Fita métrica de 5 metros.', 'assets/ferramentas/trena.webp', 'assets/qrcode/qrcode.jpg', 7),
+('Chave Inglesa', 'Chave ajustável para porcas e parafusos grandes.', 'assets/img/ferramentas/chave_inglesa.png', 'assets/qrcode/qrcode.jpg', 6),
+('Lima', 'Lima de metal para acabamento.', 'assets/img/ferramentas/lima.png', 'assets/qrcode/qrcode.jpg', 10),
+('Nível de Bolha', 'Nível para verificação de superfícies horizontais e verticais.', 'assets/ferramentas/nivel.webp', 'assets/qrcode/qrcode.jpg', 4),
+('Formão', 'Ferramenta para entalhes e ajustes em madeira.', 'assets/img/ferramentas/formao.png', 'assets/qrcode/qrcode.jpg', 5);
+
+
+
+CREATE TABLE solicitacao (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario_solicitante INT NOT NULL,
+    id_ferramenta INT NOT NULL,
+    status_solicitacao INT,
+    status_entrega int,
+    id_usuario_aprovador INT,
+    data_solicitacao DATE,
+    data_entrega DATE,
+    data_devolucao DATE,
+    FOREIGN KEY (id_usuario_solicitante) REFERENCES usuarios(id),
+    FOREIGN KEY (id_ferramenta) REFERENCES ferramentas(id),
+    FOREIGN KEY (status_solicitacao) REFERENCES status_ferramenta(id),
+	FOREIGN KEY (status_entrega) REFERENCES status_ferramenta(id),
+    FOREIGN KEY (id_usuario_aprovador) REFERENCES usuarios(id)
+);
+
+
+
